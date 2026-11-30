@@ -294,34 +294,12 @@
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .viewfinder-frame.drag-over {
-      border-color: var(--crimson-bright);
-      box-shadow: 0 0 0 3px rgba(255, 42, 85, 0.45), 0 24px 60px rgba(225, 29, 72, 0.45);
-    }
-
     .viewfinder-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center top;
       display: block;
-    }
-
-    .profile-placeholder {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 28px;
-      background: radial-gradient(circle at 50% 30%, rgba(225, 29, 72, 0.22), rgba(14, 14, 20, 0.96) 72%);
-      gap: 10px;
-    }
-
-    .profile-placeholder.hidden {
-      display: none;
     }
 
     .vf-corner {
@@ -399,40 +377,6 @@
     .pill-2 { top: 92px; right: -14px; color: #fca5a5; }
     .pill-3 { bottom: 86px; left: -14px; color: #cbd5e1; }
     .pill-4 { bottom: 138px; right: -16px; color: #fda4af; }
-
-    .photo-controls {
-      margin-top: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .photo-url-row {
-      margin-top: 8px;
-      display: none;
-      gap: 8px;
-    }
-
-    .photo-url-row.open {
-      display: flex;
-    }
-
-    .photo-url-row input {
-      flex: 1;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      outline: none;
-    }
-
-    .photo-url-row input:focus {
-      border-color: var(--crimson-bright);
-    }
 
     section.band {
       padding: 64px 0;
@@ -874,7 +818,7 @@
             <div class="float-pill pill-3">Premiere Pro</div>
             <div class="float-pill pill-4">Canva</div>
 
-            <div id="viewfinder-dropzone" class="viewfinder-frame">
+            <div class="viewfinder-frame">
               <div class="vf-corner vf-tl"></div>
               <div class="vf-corner vf-tr"></div>
               <div class="vf-corner vf-bl"></div>
@@ -885,16 +829,7 @@
                 <span>PEAK // CUT</span>
               </div>
 
-              <!-- ใส่ลิงก์รูปถาวรที่ src="..." เพื่อให้คนอื่นที่เปิดลิงก์เห็นรูปได้ทันที -->
-              <img id="hero-profile-img" src="" alt="Phuriphan Destsubsakul (Peak)" style="display:none;" />
-
-              <div id="hero-profile-placeholder" class="profile-placeholder">
-                <div style="font-family: var(--font-mono); font-size: 0.78rem; color: #fda4af;">PROFILE MONITOR</div>
-                <div style="font-weight: 800; font-size: 1.15rem;">PEAK | VIDEO EDITOR</div>
-                <div style="font-size: 0.85rem; color: var(--text-secondary);">
-                  กดปุ่ม "เปลี่ยนรูป" ด้านล่าง ลากไฟล์รูปมาวาง หรือใส่ลิงก์รูปภาพ
-                </div>
-              </div>
+              <img id="hero-profile-img" src="images/profile.jpg" alt="Phuriphan Destsubsakul (Peak)" />
 
               <div class="vf-hud-bottom">
                 <div class="wave-bars" aria-hidden="true">
@@ -918,20 +853,6 @@
               </div>
             </div>
 
-            <div class="photo-controls">
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <label for="profile-upload-input" class="btn btn-primary btn-sm">เปลี่ยนรูป</label>
-                <button type="button" id="toggle-url-btn" class="btn btn-ghost btn-sm">ใส่ลิงก์รูป</button>
-                <button type="button" id="clear-photo-btn" class="btn btn-ghost btn-sm">ลบรูป</button>
-              </div>
-              <span style="font-size: 0.76rem; color: var(--text-muted);">JPG, PNG, WebP</span>
-            </div>
-            <input type="file" id="profile-upload-input" accept="image/*" style="display:none;" />
-
-            <div id="photo-url-row" class="photo-url-row">
-              <input type="url" id="photo-url-input" placeholder="วางลิงก์รูปภาพตรง (เช่น https://.../photo.jpg)" />
-              <button type="button" id="apply-url-btn" class="btn btn-primary btn-sm">ใช้รูปนี้</button>
-            </div>
           </div>
         </div>
       </div>
@@ -948,10 +869,7 @@
         <div class="about-grid">
           <div class="card">
             <div class="about-mini-photo">
-              <img id="about-profile-img" src="" alt="Peak Profile" style="display:none;" />
-              <div id="about-profile-fallback" style="width:72px; height:72px; border-radius:14px; background:var(--crimson-dim); border:1px solid var(--border-crimson); display:flex; align-items:center; justify-content:center; font-weight:800; color:#fda4af;">
-                PEAK
-              </div>
+              <img id="about-profile-img" src="images/profile.jpg" alt="Peak Profile" />
               <div>
                 <div style="font-weight: 800; font-size: 1.1rem;">ภูริพันธ์ เดชทรัพย์สกุล (พีค)</div>
                 <div style="color: #fda4af; font-size: 0.88rem; font-weight: 600;">Fast-Paced &amp; Comedic Short-Form Editor</div>
@@ -1171,18 +1089,6 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const STORAGE_KEY = 'peak_portfolio_profile_photo_v1';
-    const heroImg = document.getElementById('hero-profile-img');
-    const heroPlaceholder = document.getElementById('hero-profile-placeholder');
-    const aboutImg = document.getElementById('about-profile-img');
-    const aboutFallback = document.getElementById('about-profile-fallback');
-    const uploadInput = document.getElementById('profile-upload-input');
-    const toggleUrlBtn = document.getElementById('toggle-url-btn');
-    const photoUrlRow = document.getElementById('photo-url-row');
-    const photoUrlInput = document.getElementById('photo-url-input');
-    const applyUrlBtn = document.getElementById('apply-url-btn');
-    const clearPhotoBtn = document.getElementById('clear-photo-btn');
-    const dropzone = document.getElementById('viewfinder-dropzone');
     const toastEl = document.getElementById('toast');
 
     let toastTimer = null;
@@ -1192,99 +1098,6 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
     }
-
-    function applyProfilePhoto(src) {
-      if (src) {
-        heroImg.src = src;
-        heroImg.style.display = 'block';
-        if (heroPlaceholder) heroPlaceholder.classList.add('hidden');
-        aboutImg.src = src;
-        aboutImg.style.display = 'block';
-        if (aboutFallback) aboutFallback.style.display = 'none';
-      } else {
-        heroImg.removeAttribute('src');
-        heroImg.style.display = 'none';
-        if (heroPlaceholder) heroPlaceholder.classList.remove('hidden');
-        aboutImg.removeAttribute('src');
-        aboutImg.style.display = 'none';
-        if (aboutFallback) aboutFallback.style.display = 'flex';
-      }
-    }
-
-    function saveAndApplyPhoto(src, message) {
-      applyProfilePhoto(src);
-      try {
-        if (src) {
-          localStorage.setItem(STORAGE_KEY, src);
-        } else {
-          localStorage.removeItem(STORAGE_KEY);
-        }
-      } catch (err) {
-        // Ignore storage quota errors on very large files
-      }
-      if (message) showToast(message);
-    }
-
-    function handleImageFile(file) {
-      if (!file || !file.type.startsWith('image/')) {
-        showToast('กรุณาเลือกไฟล์รูปภาพ');
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        saveAndApplyPhoto(e.target.result, 'อัปเดตรูปโปรไฟล์เรียบร้อยแล้ว');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    uploadInput.addEventListener('change', function(e) {
-      if (e.target.files && e.target.files[0]) {
-        handleImageFile(e.target.files[0]);
-      }
-    });
-
-    toggleUrlBtn.addEventListener('click', function() {
-      photoUrlRow.classList.toggle('open');
-      if (photoUrlRow.classList.contains('open')) {
-        photoUrlInput.focus();
-      }
-    });
-
-    applyUrlBtn.addEventListener('click', function() {
-      const url = photoUrlInput.value.trim();
-      if (!url) {
-        showToast('กรุณาวางลิงก์รูปภาพก่อนครับ');
-        return;
-      }
-      saveAndApplyPhoto(url, 'อัปเดตรูปจากลิงก์เรียบร้อยแล้ว');
-    });
-
-    clearPhotoBtn.addEventListener('click', function() {
-      uploadInput.value = '';
-      photoUrlInput.value = '';
-      saveAndApplyPhoto('', 'ลบรูปโปรไฟล์แล้ว');
-    });
-
-    ['dragenter', 'dragover'].forEach(evt => {
-      dropzone.addEventListener(evt, function(e) {
-        e.preventDefault();
-        dropzone.classList.add('drag-over');
-      });
-    });
-
-    ['dragleave', 'drop'].forEach(evt => {
-      dropzone.addEventListener(evt, function(e) {
-        e.preventDefault();
-        dropzone.classList.remove('drag-over');
-      });
-    });
-
-    dropzone.addEventListener('drop', function(e) {
-      const files = e.dataTransfer && e.dataTransfer.files;
-      if (files && files.length > 0) {
-        handleImageFile(files[0]);
-      }
-    });
 
     function copyText(text, msg) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1331,19 +1144,6 @@
         closeVideoModal();
       }
     });
-
-    try {
-      const savedPhoto = localStorage.getItem(STORAGE_KEY);
-      if (savedPhoto) {
-        applyProfilePhoto(savedPhoto);
-      } else if (heroImg.getAttribute('src')) {
-        applyProfilePhoto(heroImg.getAttribute('src'));
-      }
-    } catch (err) {
-      if (heroImg.getAttribute('src')) {
-        applyProfilePhoto(heroImg.getAttribute('src'));
-      }
-    }
   </script>
 </body>
 </html>
