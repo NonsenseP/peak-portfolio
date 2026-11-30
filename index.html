@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PEAK | Phuriphan Destsubsakul — Fast-Paced & Comedic Short-Form Video Editor</title>
+  <style>
+    :root {
+      --bg-primary: #070709;
+      --bg-secondary: #0f0f13;
+      --bg-card: rgba(18, 18, 24, 0.88);
+      --bg-card-hover: rgba(26, 26, 35, 0.96);
+      --crimson: #e11d48;
+      --crimson-bright: #ff2a55;
+      --crimson-dim: rgba(225, 29, 72, 0.16);
+      --crimson-glow: rgba(225, 29, 72, 0.42);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-crimson: rgba(225, 29, 72, 0.35);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at 50% 25%, black 35%, transparent 82%);
+    }
+
+    .ambient-red {
+      position: fixed;
+      width: 560px;
+      height: 560px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(225, 29, 72, 0.22) 0%, rgba(225, 29, 72, 0) 70%);
+      filter: blur(50px);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .ambient-1 {
+      top: -140px;
+      right: -120px;
+    }
+
+    .ambient-2 {
+      bottom: 8%;
+      left: -180px;
+      background: radial-gradient(circle, rgba(190, 18, 60, 0.16) 0%, rgba(190, 18, 60, 0) 70%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 7, 9, 0.84);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      font-size: 1.05rem;
+    }
+
+    .rec-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--crimson-bright);
+      box-shadow: 0 0 12px var(--crimson-bright);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--crimson-bright);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--crimson-bright), #be123c);
+      color: #ffffff;
+      box-shadow: 0 6px 24px rgba(225, 29, 72, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 30px rgba(255, 42, 85, 0.5);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-crimson);
+      background: var(--crimson-dim);
+    }
+
+    .btn-sm {
+      padding: 7px 13px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .hero {
+      padding: 64px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--crimson-dim);
+      border: 1px solid var(--border-crimson);
+      color: #fda4af;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.8vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span.accent {
+      color: var(--crimson-bright);
+      text-shadow: 0 0 28px rgba(255, 42, 85, 0.35);
+    }
+
+    .hero-fullname {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 600px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 560px;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .stat-label {
+      font-size: 0.74rem;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+
+    .profile-stage {
+      position: relative;
+      max-width: 430px;
+      margin: 0 auto;
+    }
+
+    .viewfinder-frame {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background: #111116;
+      border: 1px solid var(--border-crimson);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 45px rgba(225, 29, 72, 0.24);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .viewfinder-frame.drag-over {
+      border-color: var(--crimson-bright);
+      box-shadow: 0 0 0 3px rgba(255, 42, 85, 0.45), 0 24px 60px rgba(225, 29, 72, 0.45);
+    }
+
+    .viewfinder-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .profile-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      background: radial-gradient(circle at 50% 30%, rgba(225, 29, 72, 0.22), rgba(14, 14, 20, 0.96) 72%);
+      gap: 10px;
+    }
+
+    .profile-placeholder.hidden {
+      display: none;
+    }
+
+    .vf-corner {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-color: var(--crimson-bright);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .vf-tl { top: 14px; left: 14px; border-top: 2.5px solid; border-left: 2.5px solid; }
+    .vf-tr { top: 14px; right: 14px; border-top: 2.5px solid; border-right: 2.5px solid; }
+    .vf-bl { bottom: 64px; left: 14px; border-bottom: 2.5px solid; border-left: 2.5px solid; }
+    .vf-br { bottom: 64px; right: 14px; border-bottom: 2.5px solid; border-right: 2.5px solid; }
+
+    .vf-hud-top {
+      position: absolute;
+      top: 16px;
+      left: 44px;
+      right: 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #fda4af;
+      background: rgba(7, 7, 9, 0.68);
+      backdrop-filter: blur(6px);
+      padding: 5px 10px;
+      border-radius: 6px;
+      z-index: 3;
+    }
+
+    .vf-hud-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 12px 16px;
+      background: linear-gradient(to top, rgba(7, 7, 9, 0.95), rgba(7, 7, 9, 0.72));
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      z-index: 3;
+    }
+
+    .wave-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 22px;
+    }
+
+    .wave-bars span {
+      flex: 1;
+      background: linear-gradient(to top, var(--crimson), #fb7185);
+      border-radius: 2px;
+      min-height: 4px;
+    }
+
+    .float-pill {
+      position: absolute;
+      background: rgba(15, 15, 21, 0.92);
+      border: 1px solid var(--border-crimson);
+      color: var(--text-primary);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .pill-1 { top: 28px; left: -16px; color: #fda4af; }
+    .pill-2 { top: 92px; right: -14px; color: #fca5a5; }
+    .pill-3 { bottom: 86px; left: -14px; color: #cbd5e1; }
+    .pill-4 { bottom: 138px; right: -16px; color: #fda4af; }
+
+    .photo-controls {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .photo-url-row {
+      margin-top: 8px;
+      display: none;
+      gap: 8px;
+    }
+
+    .photo-url-row.open {
+      display: flex;
+    }
+
+    .photo-url-row input {
+      flex: 1;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .photo-url-row input:focus {
+      border-color: var(--crimson-bright);
+    }
+
+    section.band {
+      padding: 64px 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--crimson-bright);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      margin-top: 6px;
+      max-width: 680px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .card:hover {
+      border-color: rgba(225, 29, 72, 0.28);
+    }
+
+    .about-mini-photo {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .about-mini-photo img {
+      width: 72px;
+      height: 72px;
+      border-radius: 14px;
+      object-fit: cover;
+      object-position: center top;
+      border: 1px solid var(--border-crimson);
+      background: #14141c;
+    }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .tech-item {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 15px;
+    }
+
+    .tech-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .tag-main {
+      background: var(--crimson-dim);
+      color: #fda4af;
+      border: 1px solid var(--border-crimson);
+    }
+
+    .tag-sub {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .tech-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .tech-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .tl-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--crimson-bright);
+      background: var(--crimson-dim);
+      border: 1px solid var(--border-crimson);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .tl-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .tl-org {
+      color: #fda4af;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .tl-detail {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .video-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-crimson);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 24px rgba(225, 29, 72, 0.16);
+    }
+
+    .video-frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #060608;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .video-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-meta {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+
+    .video-index {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--crimson-bright);
+      font-weight: 700;
+    }
+
+    .video-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .video-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .video-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .drive-banner {
+      margin-top: 24px;
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.16), rgba(15, 15, 20, 0.95));
+      border: 1px solid var(--border-crimson);
+      border-radius: 16px;
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .contact-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--crimson-bright);
+      text-transform: uppercase;
+    }
+
+    .contact-val {
+      font-size: 0.98rem;
+      font-weight: 700;
+      word-break: break-word;
+      margin-top: 4px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.86);
+      backdrop-filter: blur(8px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: #111117;
+      border: 1px solid var(--border-crimson);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .modal-body {
+      padding: 16px;
+    }
+
+    .modal-video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 70vh;
+      margin: 0 auto;
+      background: #050507;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .modal-video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 80;
+      background: #14141c;
+      color: var(--text-primary);
+      border: 1px solid var(--crimson-bright);
+      box-shadow: 0 10px 30px rgba(225, 29, 72, 0.35);
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: all 0.22s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1024px) {
+      .videos-grid, .contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero-grid, .about-grid, .timeline-grid {
+        grid-template-columns: 1fr;
+      }
+      .float-pill {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links {
+        display: none;
+      }
+      .videos-grid, .contact-grid, .tech-grid, .hero-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="ambient-red ambient-1" aria-hidden="true"></div>
+  <div class="ambient-red ambient-2" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="rec-dot" aria-hidden="true"></span>
+        <span>PEAK.CUT</span>
+      </a>
+      <nav aria-label="หลัก">
+        <ul class="nav-links">
+          <li><a href="#about">เกี่ยวกับพีค</a></li>
+          <li><a href="#experience">การศึกษา &amp; ฝึกงาน</a></li>
+          <li><a href="#portfolio">ผลงานตัดต่อ</a></li>
+          <li><a href="#contact">ติดต่อ</a></li>
+        </ul>
+      </nav>
+      <a href="#contact" class="btn btn-primary btn-sm">ติดต่อร่วมงาน</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="role-badge">
+            <span>●</span>
+            <span>FAST-PACED &amp; COMEDIC SHORT-FORM VIDEO EDITOR</span>
+          </div>
+          <h1>สวัสดีครับ ผม <span class="accent">พีค (PEAK)</span></h1>
+          <p class="hero-fullname">นาย ภูริพันธ์ เดชทรัพย์สกุล (Phuriphan Destsubsakul)</p>
+          <p class="hero-desc">
+            ตัดต่อวิดีโอสั้นแนวสนุก จังหวะกระชับ (Jump Cut) เน้นจังหวะตบมุก (Comedic Timing) ซับไตเติลเด้งเด่น มีม ซาวด์เอฟเฟกต์ และซูมรับจังหวะให้คนดูดูจนจบคลิป
+          </p>
+          <div class="hero-actions">
+            <a href="#portfolio" class="btn btn-primary">ดูผลงานตัดต่อ</a>
+            <a href="#about" class="btn btn-ghost">ดูทักษะ &amp; ประวัติ</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-box">
+              <div class="stat-label">FOCUS</div>
+              <div class="stat-value">Short-Form Video</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">CORE TOOLS</div>
+              <div class="stat-value">CapCut &amp; AI Tools</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">EXPERIENCE</div>
+              <div class="stat-value">9am จำกัด</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="profile-stage">
+            <div class="float-pill pill-1">CapCut</div>
+            <div class="float-pill pill-2">AI Tools</div>
+            <div class="float-pill pill-3">Premiere Pro</div>
+            <div class="float-pill pill-4">Canva</div>
+
+            <div id="viewfinder-dropzone" class="viewfinder-frame">
+              <div class="vf-corner vf-tl"></div>
+              <div class="vf-corner vf-tr"></div>
+              <div class="vf-corner vf-bl"></div>
+              <div class="vf-corner vf-br"></div>
+
+              <div class="vf-hud-top">
+                <span>REC ● 9:16 / 4K</span>
+                <span>PEAK // CUT</span>
+              </div>
+
+              <!-- ใส่ลิงก์รูปถาวรที่ src="..." เพื่อให้คนอื่นที่เปิดลิงก์เห็นรูปได้ทันที -->
+              <img id="hero-profile-img" src="" alt="Phuriphan Destsubsakul (Peak)" style="display:none;" />
+
+              <div id="hero-profile-placeholder" class="profile-placeholder">
+                <div style="font-family: var(--font-mono); font-size: 0.78rem; color: #fda4af;">PROFILE MONITOR</div>
+                <div style="font-weight: 800; font-size: 1.15rem;">PEAK | VIDEO EDITOR</div>
+                <div style="font-size: 0.85rem; color: var(--text-secondary);">
+                  กดปุ่ม "เปลี่ยนรูป" ด้านล่าง ลากไฟล์รูปมาวาง หรือใส่ลิงก์รูปภาพ
+                </div>
+              </div>
+
+              <div class="vf-hud-bottom">
+                <div class="wave-bars" aria-hidden="true">
+                  <span style="height: 35%"></span>
+                  <span style="height: 75%"></span>
+                  <span style="height: 55%"></span>
+                  <span style="height: 95%"></span>
+                  <span style="height: 45%"></span>
+                  <span style="height: 85%"></span>
+                  <span style="height: 100%"></span>
+                  <span style="height: 60%"></span>
+                  <span style="height: 80%"></span>
+                  <span style="height: 40%"></span>
+                  <span style="height: 90%"></span>
+                  <span style="height: 65%"></span>
+                  <span style="height: 50%"></span>
+                  <span style="height: 85%"></span>
+                  <span style="height: 70%"></span>
+                  <span style="height: 45%"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="photo-controls">
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <label for="profile-upload-input" class="btn btn-primary btn-sm">เปลี่ยนรูป</label>
+                <button type="button" id="toggle-url-btn" class="btn btn-ghost btn-sm">ใส่ลิงก์รูป</button>
+                <button type="button" id="clear-photo-btn" class="btn btn-ghost btn-sm">ลบรูป</button>
+              </div>
+              <span style="font-size: 0.76rem; color: var(--text-muted);">JPG, PNG, WebP</span>
+            </div>
+            <input type="file" id="profile-upload-input" accept="image/*" style="display:none;" />
+
+            <div id="photo-url-row" class="photo-url-row">
+              <input type="url" id="photo-url-input" placeholder="วางลิงก์รูปภาพตรง (เช่น https://.../photo.jpg)" />
+              <button type="button" id="apply-url-btn" class="btn btn-primary btn-sm">ใช้รูปนี้</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="band">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">// ABOUT &amp; TOOLS</div>
+          <h2 class="section-title">สไตล์การตัดต่อและโปรแกรมที่ใช้</h2>
+          <p class="section-sub">เน้นงานตัดต่อวิดีโอสั้นที่อ่านง่าย ลื่นไหล มีจังหวะตบมุกชัดเจน และใช้เครื่องมือที่ช่วยให้ทำงานได้ไวขึ้น</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="card">
+            <div class="about-mini-photo">
+              <img id="about-profile-img" src="" alt="Peak Profile" style="display:none;" />
+              <div id="about-profile-fallback" style="width:72px; height:72px; border-radius:14px; background:var(--crimson-dim); border:1px solid var(--border-crimson); display:flex; align-items:center; justify-content:center; font-weight:800; color:#fda4af;">
+                PEAK
+              </div>
+              <div>
+                <div style="font-weight: 800; font-size: 1.1rem;">ภูริพันธ์ เดชทรัพย์สกุล (พีค)</div>
+                <div style="color: #fda4af; font-size: 0.88rem; font-weight: 600;">Fast-Paced &amp; Comedic Short-Form Editor</div>
+              </div>
+            </div>
+            <p style="color: var(--text-secondary); margin-bottom: 12px;">
+              ถนัดตัดต่อวิดีโอสั้นแนวสนุกสนาน จังหวะตัดต่อกระชับแบบ Jump Cut เล่นจังหวะตบมุก (Comedic Timing) ใส่ซับไตเติลเด่นๆ มีม เอฟเฟกต์เสียง และซูมรับคำพูดเพื่อดึงความสนใจผู้ชมตั้งแต่ต้นจนจบ
+            </p>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              เหมาะสำหรับคลิปสั้นบน TikTok, YouTube Shorts, Reels คลิปรีวิว คอนเทนต์ไลฟ์สไตล์ และงานโปรโมตแบรนด์ที่ต้องการความสนุกและเข้าใจง่าย
+            </p>
+          </div>
+
+          <div class="tech-grid">
+            <div class="tech-item">
+              <span class="tech-tag tag-main">โปรแกรมหลัก</span>
+              <div class="tech-name">CapCut</div>
+              <div class="tech-desc">ตัดต่อคลิปสั้นจังหวะไว ทำซับไตเติลเด้ง คีย์เฟรมซูม เอฟเฟกต์ และซาวด์จังหวะตบมุก</div>
+            </div>
+            <div class="tech-item">
+              <span class="tech-tag tag-main">โปรแกรมหลัก</span>
+              <div class="tech-name">AI Tools</div>
+              <div class="tech-desc">ช่วยเร่งสปีดงานตัดต่อ สร้างองค์ประกอบภาพ/เสียง และเพิ่มลูกเล่นให้คอนเทนต์</div>
+            </div>
+            <div class="tech-item">
+              <span class="tech-tag tag-sub">โปรแกรมรอง</span>
+              <div class="tech-name">Premiere Pro</div>
+              <div class="tech-desc">จัดการไทม์ไลน์ จัดลำดับภาพ ตัดต่อ และปรับแต่งไฟล์วิดีโอหลากหลายรูปแบบ</div>
+            </div>
+            <div class="tech-item">
+              <span class="tech-tag tag-sub">โปรแกรมรอง</span>
+              <div class="tech-name">Canva</div>
+              <div class="tech-desc">ออกแบบกราฟิก ปกคลิป องค์ประกอบตัวอักษร และเลย์เอาต์ประกอบงานวิดีโอ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="band">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">// EDUCATION &amp; EXPERIENCE</div>
+          <h2 class="section-title">ประวัติการศึกษาและประสบการณ์</h2>
+        </div>
+
+        <div class="timeline-grid">
+          <div class="card">
+            <span class="tl-badge">EDUCATION</span>
+            <div class="tl-title">สาขาภาพยนตร์</div>
+            <div class="tl-org">มหาวิทยาลัยสยาม</div>
+            <p class="tl-detail">
+              เรียนรู้พื้นฐานการจัดลำดับภาพ จังหวะการเล่าเรื่อง การทำงานร่วมกับภาพและเสียง รวมถึงกระบวนการผลิตสื่อวิดีโอ
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="tl-badge">INTERNSHIP</span>
+            <div class="tl-title">ตำแหน่ง ตัดต่อวิดีโอ</div>
+            <div class="tl-org">บริษัท 9am จำกัด</div>
+            <p class="tl-detail">
+              ผ่านประสบการณ์ฝึกงานด้านการตัดต่อวิดีโอ ทำงานตามบรีฟและเดดไลน์จริง ปรับจังหวะภาพและเสียงให้เหมาะสมกับแพลตฟอร์ม
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio" class="band">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">// SELECTED SHOWREEL &amp; CLIPS</div>
+          <h2 class="section-title">ตัวอย่างผลงานตัดต่อวิดีโอสั้น</h2>
+          <p class="section-sub">กดเล่นคลิปได้โดยตรงในหน้านี้ หรือกด "ดูจอใหญ่" เพื่อเปิดขยายชมในหน้าต่างใหญ่</p>
+        </div>
+
+        <div class="videos-grid">
+          <article class="video-card">
+            <div class="video-frame-wrap">
+              <iframe src="https://drive.google.com/file/d/1SIR0GaOqTJGSBSs5XjgvRBINXN1TgQ4H/preview" allow="autoplay; encrypted-media" allowfullscreen title="GYMSHARK final.mp4"></iframe>
+            </div>
+            <div class="video-meta">
+              <span class="video-index">01 // SHORT-FORM</span>
+              <h3 class="video-title">GYMSHARK</h3>
+              <p class="video-sub">GYMSHARK final.mp4 — ตัดต่อคลิปสั้นจังหวะกระชับ</p>
+              <div class="video-actions">
+                <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="openVideoModal('GYMSHARK', 'https://drive.google.com/file/d/1SIR0GaOqTJGSBSs5XjgvRBINXN1TgQ4H/preview', 'https://drive.google.com/file/d/1SIR0GaOqTJGSBSs5XjgvRBINXN1TgQ4H/view?usp=drivesdk')">ดูจอใหญ่</button>
+                <a href="https://drive.google.com/file/d/1SIR0GaOqTJGSBSs5XjgvRBINXN1TgQ4H/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Drive</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <div class="video-frame-wrap">
+              <iframe src="https://drive.google.com/file/d/1xhqzwmFTIKWB_sVpBmgq99JxFgKeKz7h/preview" allow="autoplay; encrypted-media" allowfullscreen title="Michael Dubin Final.mp4"></iframe>
+            </div>
+            <div class="video-meta">
+              <span class="video-index">02 // SHORT-FORM</span>
+              <h3 class="video-title">Michael Dubin</h3>
+              <p class="video-sub">Michael Dubin Final.mp4 — ตัดต่อเน้นจังหวะและความสนุก</p>
+              <div class="video-actions">
+                <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="openVideoModal('Michael Dubin', 'https://drive.google.com/file/d/1xhqzwmFTIKWB_sVpBmgq99JxFgKeKz7h/preview', 'https://drive.google.com/file/d/1xhqzwmFTIKWB_sVpBmgq99JxFgKeKz7h/view?usp=drivesdk')">ดูจอใหญ่</button>
+                <a href="https://drive.google.com/file/d/1xhqzwmFTIKWB_sVpBmgq99JxFgKeKz7h/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Drive</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <div class="video-frame-wrap">
+              <iframe src="https://drive.google.com/file/d/1CAsz-fsUzrT4eNx57ulLcy21BJXinGPY/preview" allow="autoplay; encrypted-media" allowfullscreen title="Honda final.mp4"></iframe>
+            </div>
+            <div class="video-meta">
+              <span class="video-index">03 // SHORT-FORM</span>
+              <h3 class="video-title">Honda</h3>
+              <p class="video-sub">Honda final.mp4 — ตัดต่อวิดีโอสั้นเล่าเรื่องลื่นไหล</p>
+              <div class="video-actions">
+                <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="openVideoModal('Honda', 'https://drive.google.com/file/d/1CAsz-fsUzrT4eNx57ulLcy21BJXinGPY/preview', 'https://drive.google.com/file/d/1CAsz-fsUzrT4eNx57ulLcy21BJXinGPY/view?usp=drivesdk')">ดูจอใหญ่</button>
+                <a href="https://drive.google.com/file/d/1CAsz-fsUzrT4eNx57ulLcy21BJXinGPY/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Drive</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <div class="video-frame-wrap">
+              <iframe src="https://drive.google.com/file/d/1XrjiOGmjx5XXWk5MxUXfF39KxKR5p92D/preview" allow="autoplay; encrypted-media" allowfullscreen title="NIKE V2.mp4"></iframe>
+            </div>
+            <div class="video-meta">
+              <span class="video-index">04 // SHORT-FORM</span>
+              <h3 class="video-title">NIKE V2</h3>
+              <p class="video-sub">NIKE V2.mp4 — ตัดต่อคลิปสั้นจังหวะคึกคัก</p>
+              <div class="video-actions">
+                <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="openVideoModal('NIKE V2', 'https://drive.google.com/file/d/1XrjiOGmjx5XXWk5MxUXfF39KxKR5p92D/preview', 'https://drive.google.com/file/d/1XrjiOGmjx5XXWk5MxUXfF39KxKR5p92D/view?usp=drivesdk')">ดูจอใหญ่</button>
+                <a href="https://drive.google.com/file/d/1XrjiOGmjx5XXWk5MxUXfF39KxKR5p92D/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Drive</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="drive-banner">
+          <div>
+            <div style="font-weight: 800; font-size: 1.05rem;">โฟลเดอร์รวมผลงานตัวอย่างทั้งหมดบน Google Drive</div>
+            <div style="color: var(--text-secondary); font-size: 0.9rem;">สามารถเปิดดูไฟล์ต้นฉบับเพิ่มเติมในโฟลเดอร์ได้ทันที</div>
+          </div>
+          <a href="https://drive.google.com/drive/folders/1ucxs4wjoE7jOhvTKBdUj4C9tpjmcHYJl?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary">เปิดโฟลเดอร์ Google Drive</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="band">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">// CONTACT</div>
+          <h2 class="section-title">ช่องทางติดต่อ พีค (Peak)</h2>
+          <p class="section-sub">กดปุ่มคัดลอกได้ทันที หรือกดเปิด Instagram เพื่อทักพูดคุย</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div>
+              <div class="contact-label">EMAIL</div>
+              <div class="contact-val">phuriphan07@gmail.com</div>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="copyText('phuriphan07@gmail.com', 'คัดลอกอีเมลแล้ว')">คัดลอกอีเมล</button>
+          </div>
+
+          <div class="contact-card">
+            <div>
+              <div class="contact-label">LINE ID</div>
+              <div class="contact-val">phuriphanpeak</div>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="copyText('phuriphanpeak', 'คัดลอก Line ID แล้ว')">คัดลอก Line ID</button>
+          </div>
+
+          <div class="contact-card">
+            <div>
+              <div class="contact-label">PHONE</div>
+              <div class="contact-val">099-329-9836</div>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="copyText('099-329-9836', 'คัดลอกเบอร์โทรแล้ว')">คัดลอกเบอร์โทร</button>
+          </div>
+
+          <div class="contact-card">
+            <div>
+              <div class="contact-label">INSTAGRAM</div>
+              <div class="contact-val">@prp.pxxk_</div>
+            </div>
+            <a href="https://www.instagram.com/prp.pxxk_/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">เปิด Instagram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Phuriphan Destsubsakul (Peak) — Short-Form Video Editor Portfolio
+    </div>
+  </footer>
+
+  <div id="video-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-video-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div id="modal-video-title" class="modal-title">ตัวอย่างผลงาน</div>
+        <div style="display:flex; gap:8px;">
+          <a id="modal-drive-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">เปิดใน Drive</a>
+          <button type="button" id="close-modal-btn" class="btn btn-primary btn-sm">ปิด</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-video-wrap">
+          <iframe id="modal-video-iframe" src="" allow="autoplay; encrypted-media" allowfullscreen title="Video Preview"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = 'peak_portfolio_profile_photo_v1';
+    const heroImg = document.getElementById('hero-profile-img');
+    const heroPlaceholder = document.getElementById('hero-profile-placeholder');
+    const aboutImg = document.getElementById('about-profile-img');
+    const aboutFallback = document.getElementById('about-profile-fallback');
+    const uploadInput = document.getElementById('profile-upload-input');
+    const toggleUrlBtn = document.getElementById('toggle-url-btn');
+    const photoUrlRow = document.getElementById('photo-url-row');
+    const photoUrlInput = document.getElementById('photo-url-input');
+    const applyUrlBtn = document.getElementById('apply-url-btn');
+    const clearPhotoBtn = document.getElementById('clear-photo-btn');
+    const dropzone = document.getElementById('viewfinder-dropzone');
+    const toastEl = document.getElementById('toast');
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+    }
+
+    function applyProfilePhoto(src) {
+      if (src) {
+        heroImg.src = src;
+        heroImg.style.display = 'block';
+        if (heroPlaceholder) heroPlaceholder.classList.add('hidden');
+        aboutImg.src = src;
+        aboutImg.style.display = 'block';
+        if (aboutFallback) aboutFallback.style.display = 'none';
+      } else {
+        heroImg.removeAttribute('src');
+        heroImg.style.display = 'none';
+        if (heroPlaceholder) heroPlaceholder.classList.remove('hidden');
+        aboutImg.removeAttribute('src');
+        aboutImg.style.display = 'none';
+        if (aboutFallback) aboutFallback.style.display = 'flex';
+      }
+    }
+
+    function saveAndApplyPhoto(src, message) {
+      applyProfilePhoto(src);
+      try {
+        if (src) {
+          localStorage.setItem(STORAGE_KEY, src);
+        } else {
+          localStorage.removeItem(STORAGE_KEY);
+        }
+      } catch (err) {
+        // Ignore storage quota errors on very large files
+      }
+      if (message) showToast(message);
+    }
+
+    function handleImageFile(file) {
+      if (!file || !file.type.startsWith('image/')) {
+        showToast('กรุณาเลือกไฟล์รูปภาพ');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        saveAndApplyPhoto(e.target.result, 'อัปเดตรูปโปรไฟล์เรียบร้อยแล้ว');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    uploadInput.addEventListener('change', function(e) {
+      if (e.target.files && e.target.files[0]) {
+        handleImageFile(e.target.files[0]);
+      }
+    });
+
+    toggleUrlBtn.addEventListener('click', function() {
+      photoUrlRow.classList.toggle('open');
+      if (photoUrlRow.classList.contains('open')) {
+        photoUrlInput.focus();
+      }
+    });
+
+    applyUrlBtn.addEventListener('click', function() {
+      const url = photoUrlInput.value.trim();
+      if (!url) {
+        showToast('กรุณาวางลิงก์รูปภาพก่อนครับ');
+        return;
+      }
+      saveAndApplyPhoto(url, 'อัปเดตรูปจากลิงก์เรียบร้อยแล้ว');
+    });
+
+    clearPhotoBtn.addEventListener('click', function() {
+      uploadInput.value = '';
+      photoUrlInput.value = '';
+      saveAndApplyPhoto('', 'ลบรูปโปรไฟล์แล้ว');
+    });
+
+    ['dragenter', 'dragover'].forEach(evt => {
+      dropzone.addEventListener(evt, function(e) {
+        e.preventDefault();
+        dropzone.classList.add('drag-over');
+      });
+    });
+
+    ['dragleave', 'drop'].forEach(evt => {
+      dropzone.addEventListener(evt, function(e) {
+        e.preventDefault();
+        dropzone.classList.remove('drag-over');
+      });
+    });
+
+    dropzone.addEventListener('drop', function(e) {
+      const files = e.dataTransfer && e.dataTransfer.files;
+      if (files && files.length > 0) {
+        handleImageFile(files[0]);
+      }
+    });
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(msg);
+    }
+
+    const modal = document.getElementById('video-modal');
+    const modalTitle = document.getElementById('modal-video-title');
+    const modalIframe = document.getElementById('modal-video-iframe');
+    const modalDriveLink = document.getElementById('modal-drive-link');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+
+    function openVideoModal(title, previewUrl, viewUrl) {
+      modalTitle.textContent = title;
+      modalIframe.src = previewUrl;
+      modalDriveLink.href = viewUrl;
+      modal.classList.add('open');
+    }
+
+    function closeVideoModal() {
+      modal.classList.remove('open');
+      modalIframe.src = '';
+    }
+
+    closeModalBtn.addEventListener('click', closeVideoModal);
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) closeVideoModal();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.classList.contains('open')) {
+        closeVideoModal();
+      }
+    });
+
+    try {
+      const savedPhoto = localStorage.getItem(STORAGE_KEY);
+      if (savedPhoto) {
+        applyProfilePhoto(savedPhoto);
+      } else if (heroImg.getAttribute('src')) {
+        applyProfilePhoto(heroImg.getAttribute('src'));
+      }
+    } catch (err) {
+      if (heroImg.getAttribute('src')) {
+        applyProfilePhoto(heroImg.getAttribute('src'));
+      }
+    }
+  </script>
+</body>
+</html>
